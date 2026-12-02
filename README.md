@@ -1,323 +1,167 @@
-Proyecto base Taller Web I (Maven and Thymeleaf)
-===============================
+<h1 align="center">🧠 TriviaMaster — Juego Web Multijugador</h1>
 
-## Preparación del ambiente de desarrollo
-Antes de comenzar a trabajar con el proyecto, debemos instalar y configurar algunas herramientas:
+<p align="center">
+  <strong>Aplicación web multijugador de preguntas y respuestas en tiempo real con salas en vivo, dos modos de juego, comodines estratégicos, logros y ranking global.</strong><br>
+  Proyecto grupal desarrollado para <em>Taller Web I</em> — Tecnicatura en Desarrollo Web (UNLaM).
+</p>
 
-### Java
-Java es el lenguaje de programación con el que trabajaremos. El proyecto esta configurado para funcionar con la version 25 de Java (LTS).
-* Descargar el JDK para el sistema operativo en uso: [JDK 25 Temurin para Linux/Windows](https://adoptium.net/temurin/releases/?version=25).
-* Descomprimir el archivo descargado en una carpeta. 
-    * Ejemplo: `/home/java` (En Linux) o `C:\java` (en Windows).
-* Configurar una variable de entorno con la clave `JAVA_HOME` indicando en el valor, la ruta donde se descomprimió el archivo descargado. 
-    * Ejemplo: `C:\java\jdk-25` (en Windows) o `/home/java/jdk-25` (en Linux).
-* Configurar la variable de entorno `PATH` incluyendo la variable `JAVA_HOME`: 
-    * Agregamos: `%JAVA_HOME%\bin` al listado existente.
-* Luego de guardar la configuración de las variables de entorno, ejecutamos en el CMD o Terminal `java -version` y luego `javac -version`, debiendo visualizar como salida la versión de Java y la versión del compilador instaladas, respectivamente.
-* [Guía para instalar Java en Windows](https://www.java.com/es/download/help/windows_manual_download.html)
-* [Guía para instalar Java en Linux](https://www.java.com/es/download/help/linux_x64_install.html)
-
-### Maven
-Maven es una herramienta que permite la gestión de proyectos (principalmente proyectos Java). Simplifica y estandariza el proceso de construcción del producto software. 
-* Es requisito tener instalado Java 25 y configuradas las variables de entorno (`JAVA_HOME` y `PATH`).
-* Descargar Maven desde el [sitio oficial](https://dlcdn.apache.org/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.zip) y luego descomprimirlo en una carpeta (Puede estar junto a la instalación de Java o en otra carpeta).
-* Configurar una variable de entorno con la clave `MAVEN_HOME` indicando en el valor, la ruta donde se descomprimió el archivo descargado. 
-    * Ejemplo: `/home/maven/apache-maven-3.9.16` (en Linux) o `C:\maven\apache-maven-3.9.16` (en Windows).
-* Configurar la variable de entorno `PATH` incluyendo la variable `MAVEN_HOME`: 
-    * Agregamos: `%MAVEN_HOME%\bin` al listado existente.
-* Luego de guardar la configuración de las variables de entorno, ejecutamos en el CMD o Terminal `mvn -version`, debiendo visualizar como salida la versión de Maven descargada. Si el Terminal o CMD estaba abierto durante la configuración, hay que cerrarlo y abrir nuevamente.
-* Carpeta **.m2**: Es el repositorio local de Maven donde guarda los artefactos (como archivos JAR), descargados por dependencias o generados localmente. Por defecto esta carpeta se crea en las siguientes rutas:
-    * Linux: `/home/<mi usuario>/.m2`.
-    * Windows: `C:\Users\<mi usuario>\.m2`.
-* [Guía para instalar Maven en Windows o Linux](https://maven.apache.org/install.html).
- 
-#### Configuración en IDEs
-* IntelliJ: Maven viene instalado y el plugin está accesible en el panel de la derecha (aparece con una letra **M**). Permite ejecutar comandos, gestionar plugins y dependencias. 
-* VS Code (Plugins recomendados):
-    * Maven for Java: Es el plugin oficial. Desde el explorador, como nueva sección debajo del proyecto aparece Maven, facilitando la ejecución de comandos, gestión de dependencias y plugins.
-    * XML: Mejora el autocompletado y la validación de sintáxis en archivos XML. Para Maven es crucial el archivo `pom.xml`,
-
-### Docker
-Docker es una plataforma de contenedores que permite empaquetar aplicaciones con todas sus dependencias en contenedores ligeros y portables. Los contenedores se ejecutan de forma aislada y consistente en cualquier entorno que tenga Docker instalado.
-* Para instalar sobre Windows, el camino mas simple es instalar `Docker Desktop`. Para esto es necesario seguir esta [guía](https://docs.docker.com/desktop/setup/install/windows-install/).
-* Para instalar sobre Linux, alcanza con instalar `Docker Engine` siguiendo esta [guía](https://docs.docker.com/engine/install/ubuntu/). También es posible instalar `Docker Desktop` (incluye Docker Engine).
-
-## 1. ¿Cómo iniciar el proyecto?
-> Necesitamos previamente una base de datos mysql en el puerto 3306.
-```shell
-# Levantamos un BBDD con docker
-docker build -f DockerfileSQL -t mysql .
-docker run --env-file .env --name tallerwebi-mysql -d -p 3306:3306 mysql
-
-# Iniciamos el proyecto
-$ mvn clean jetty:run
-# http://localhost:8080/spring
-```
-## 2. Thymeleaf
-* [Documentación](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html)
-
-## 3. Hamcrest
-* [Documentación](https://hamcrest.org/JavaHamcrest/javadoc/2.2/)
-
-## 4. GitHub Actions
-* [Documentación](https://docs.github.com/es/actions/quickstart)
-
-## 5. Playwright
-* [Documentación](https://playwright.dev/java/docs/intro)
-
-## 6. Jetty
-* [Documentación](https://eclipse.dev/jetty/documentation/jetty-12/)
-
-## 7. ¿Cómo correr las pruebas de punta a punta?
-
-### Iniciar el servidor
-```shell
-# Opción 1
-$ mvn clean jetty:run
-
-# Opción 2 -- ver seccion 10 docker-compose
-$ docker-compose up --build
-```
-### Correr las pruebas en otra terminal
-```shell
-$ mvn test -Dtest="VistaLoginE2E"
-$ mvn test -Dtest="VistaLoginE2E#deberiaNavegarAlHomeSiElUsuarioExiste"
-```
-
-## 8. ¿Cómo correr las pruebas unitarias de javascript?
-```shell
-$ cd src/main/webapp/resources/core/js
-# Si es la primera vez debo descargar e instalar las dependencias
-$ npm install
-# Ejecuto las pruebas
-$ npm run test
-```
-
-## 9. Docker:
-Los archivos de docker de este proyecto estan preparados para desplegar un archivo WAR usando el servidor Jetty o Tomcat.
-El archivo de docker para Jetty y Tomcat esperan que el archivo WAR se debe llamar "tallerwebi-base-1.0-SNAPSHOT" para eso debemos modificar los atributos <artifactId> y <version> del archivo pom.xml. 
-
-Para generar un archivo WAR debemos ejecutar maven.
-```shell
-mvn clean package
-```
-
-Una vez que tenemos el archivo WAR, debemos generar la imagen de docker.
-```shell
-docker build -f DockerfileJetty -t tallerwebi .
-docker build -f DockerfileTomcat -t tallerwebi .
-```
-
-Una vez que tenemos la imagen generada, podemos instanciar un contenedor y ejecutarlo.
-```shell
-docker run -p 8080:8080 tallerwebi
-```
-
-### 9.1 Comandos básicos
-```shell
-# Crear una imagen con el nombre "tallerwebi".
-docker build -f DockerfileJetty -t tallerwebi .
-
-# Instancia y ejecuta un contendor en base a la imagen "tallerwebi". 
-docker run -p 8080:8080 tallerwebi 
-
-# Ejecuta un contendor ya instanciado.
-docker start <containerId> 
-
-# Instancia un contendor en base a la imagen tallerwebi para ejecutar bash.
-docker run -it --entrypoint /bin/bash tallerwebi
-
-# Muestra los logs.
-docker logs <containerId>
-
-# Muestra todos los contenedores corriendo.
-docker ps
-
-# Muestra todos los contenedores creados (o existentes).
-docker ps -a 
-
-# Muestra todas las imágenes creadas.
-docker images
-
-# Elimina un contenedor.
-docker rm <containerId>
-
-# Elimina una imagen.
-docker rmi <imageId>
-
-# Crear una imagen con el nombre "mysql".
-docker build -f DockerfileSQL -t mysql .
-
-# Instancia un contendor en base a la imagen mysql.
-docker run --env-file .env --name tallerwebi-mysql -d -p 3306:3306 mysql # sudo apt install mysql-client
-```
-
-## 10. docker-compose
-Docker Compose es una herramienta que permite definir y ejecutar aplicaciones multi-contenedor usando archivos YAML. Simplifica la gestión de múltiples servicios y sus dependencias, permitiendo orquestar todo el stack de la aplicación con un solo comando.
-
-```shell
-mvn clean package
-# Invoco a docker-compose para que me genere contenedores de todos los servicios especificadas
-docker-compose up --build
-
-# Invoco a docker para que elimine los contenedores creados
-# --rmi local indica que debe borrar los volumenes 
-docker-compose down --rmi local
-```
-## 11. Comandos de Maven
-Para ejecutar comandos de Maven, ya sea en el terminal integrado al IDE, o en otro terminal como el de Linux o Windows (CMD), se debe utilizar el comando principal `mvn` seguido del comando o fase del ciclo de vida a ejecutar. Ejemplo: `mvn clean`.
-
-> Maven ejecuta todas las fases anteriores a la fase del ciclo de vida indicada.
-
-### Comandos:
-```shell
-# Es un comando. Limpia el directorio target (contiene JARs o WARs generados) de la compilación anterior 
-mvn clean
-
-# -> Fases en orden de ejecución <-
-
-# Valida que el proyecto sea correcto y que toda la información necesaria este disponible
-mvn validate
-
-# Compila el código fuente del proyecto (tambien descarga dependencias)
-mvn compile
-
-# Ejecuta las pruebas unitarias
-mvn test
-
-# Empaqueta el código compilado en un archivo JAR o WAR (tambien descarga dependencias)
-mvn package
-
-# Verifica que el paquete es válido y cumple los criterios de calidad
-mvn verify
-
-# Instala el paquete en el repositorio local de Maven
-mvn install
-
-# Sube el artefacto a un repositorio remoto (que se debe definir en el archivo pom.xml) para que pueda distribuirse a otros equipos, desarrolladores, o bien, para desplegar (fin de la etapa de construcción)
-mvn deploy
-
-# El comando 'clean' es combinable con las fases 
-mvn clean package
-
-# Es el comando quizas mas ejecutado. Las dependencias se descargan al ejecutar un comando de construcción como 'compile' o 'package' ('install' las incluye, tambien las validaciones y la ejecución de las pruebas). 
-mvn clean install
-
-```
-
-## 12. Herramientas de Calidad de Código
-El proyecto integra varias herramientas para asegurar que el código sea limpio, mantenible y libre de errores comunes. Estas herramientas se ejecutan automáticamente durante el ciclo de vida de Maven.
-
-### Resumen de Herramientas
-
-| Herramienta | Función Principal | Rol en el Proyecto | Ubicación Reporte |
-| :--- | :--- | :--- | :--- |
-| **Prettier** | **Formateo Automático** | Define la estética (espacios, llaves, indentación). Se encarga del "look". | N/A (Aplica cambios) |
-| **Checkstyle** | **Convenciones y Estructura** | Valida nombres de variables, presencia de Javadocs e importaciones. | `.calidad-de-codigo/checkstyle/` |
-| **PMD** | **Lógica y Buenas Prácticas** | Detecta errores potenciales, variables no usadas y optimizaciones. | `.calidad-de-codigo/pmd/` |
-| **CPD** | **Detección de Duplicados** | Encuentra bloques de código copiados y pegados (Copy-Paste). | `.calidad-de-codigo/cpd/` |
-| **JaCoCo** | **Cobertura de Tests** | Mide qué porcentaje del código está cubierto por pruebas (>80%). | `.calidad-de-codigo/jacoco/` |
+<p align="center">
+  <img src="https://img.shields.io/badge/Java_25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 25" />
+  <img src="https://img.shields.io/badge/Spring_MVC_6-6DB33F?style=for-the-badge&logo=spring&logoColor=white" alt="Spring MVC" />
+  <img src="https://img.shields.io/badge/WebSockets_(STOMP)-0F172A?style=for-the-badge&logoColor=white" alt="WebSockets STOMP" />
+  <img src="https://img.shields.io/badge/Hibernate_6-59666C?style=for-the-badge&logo=hibernate&logoColor=white" alt="Hibernate" />
+  <img src="https://img.shields.io/badge/Thymeleaf-005F0F?style=for-the-badge&logo=thymeleaf&logoColor=white" alt="Thymeleaf" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" alt="Maven" />
+  <img src="https://img.shields.io/badge/JUnit_%26_Mockito-25A162?style=for-the-badge&logo=junit5&logoColor=white" alt="JUnit y Mockito" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+</p>
 
 ---
 
-### PMD (Static Code Analyzer)
-Analiza el código Java en busca de problemas de diseño, variables no utilizadas, optimizaciones faltantes y malas prácticas.
-* **Se ejecuta en:** Fase `validate` (chequeo) y fase `test` (regeneración de reportes).
-* **Configuración:** Utiliza `pmd-reglas-de-codigo.xml`.
-* **Comandos:**
-  * `mvn pmd:check`: Valida las reglas y falla si hay errores.
-  * `mvn pmd:pmd`: Genera el reporte visual en `.calidad-de-codigo/pmd/pmd.html`.
-* **Reportes:** Todos los resultados (XML e HTML) se guardan en la carpeta `.calidad-de-codigo/pmd/` en la raíz del proyecto.
-* **Ejemplo de fallo:** Crear una variable con un nombre muy corto (ej: `int x = 0;`) o tener un método con una complejidad ciclomática superior a 10.
-* **Documentación:** [PMD Official Site](https://pmd.github.io/)
+## 📸 Vista Previa
 
-### CPD (Copy-Paste Detector)
-Es una extensión de PMD que detecta bloques de código duplicados (copy-paste) en el proyecto.
-* **Se ejecuta en:** Fase `validate` (chequeo) y fase `test` (generación de reporte).
-* **Comandos:**
-  * `mvn pmd:cpd-check`: Valida duplicados y falla si los encuentra.
-  * `mvn pmd:cpd`: Genera el reporte de duplicados en `.calidad-de-codigo/cpd/cpd.html`.
-* **Reportes:** Todos los resultados (XML e HTML) se guardan en la carpeta `.calidad-de-codigo/cpd/` en la raíz del proyecto.
-* **Ejemplo de fallo:** Copiar y pegar un bloque de lógica idéntico en dos controladores diferentes en lugar de abstraerlo en un servicio.
-* **Documentación:** [CPD Documentation](https://pmd.github.io/latest/pmd_userdocs_cpd.html)
+> 🚧 *Capturas de pantalla próximamente.*
 
-### Checkstyle
-Verifica que el código siga estándares de formato y estilo (basado en la guía de Google). Se enfoca en la estética y estructura del código.
-* **Se ejecuta en:** Fase `validate`.
-* **Configuración:** Utiliza `checkstyle-base.xml`. Este archivo es una configuración personalizada que hereda de Google Style pero **desactiva las reglas de formateo** (indentación, espacios, llaves) para evitar conflictos con Prettier, enfocándose únicamente en convenciones de nombres, Javadocs e importaciones.
-* **Comandos:**
-  * `mvn checkstyle:check`: Valida el estilo y falla si hay errores.
-  * `mvn checkstyle:checkstyle`: Genera el reporte visual en `.calidad-de-codigo/checkstyle/checkstyle.html`.
-* **Reportes:** Todos los resultados (XML e HTML) se guardan en la carpeta `.calidad-de-codigo/checkstyle/` en la raíz del proyecto.
-* **Ejemplo de fallo:** Uso de nombres de variables incorrectos (ej: `int MiVariable`), falta de Javadoc en clases públicas o importaciones con asterisco (`import java.util.*`).
-* **Documentación:** [Checkstyle Google Style](https://checkstyle.sourceforge.io/google_style.html)
+---
 
-### Prettier (Maven Plugin)
-Formatea automáticamente el código Java para que cumpla con las reglas de estilo.
-* **Se ejecuta en:** Fase `process-sources` (antes de compilar).
-* **Comandos:**
-  * `mvn prettier:write`: Formatea y sobreescribe los archivos con el estilo correcto.
-  * `mvn prettier:check`: Solo verifica si el código cumple el formato sin modificar archivos.
-* **Función:** Reescribe tus archivos `.java` para corregir la indentación y el formato automáticamente al ejecutar `mvn test` o `mvn compile`.
-* **Documentación:** [Prettier Java](https://github.com/jhipster/prettier-java)
+## 👨‍💻 Mi Rol y Contribuciones Destacadas
 
-### ESLint (JavaScript Linter)
-Analiza el código JavaScript para detectar errores y asegurar un estilo consistente.
-* **Se ejecuta en:** GitHub Actions (CI) antes de correr los tests de JS.
-* **Ejemplo de fallo:** Uso de variables no definidas o falta de punto y coma si la regla lo exige.
-* **Documentación:** [ESLint Official Site](https://eslint.org/)
+Dentro del desarrollo en equipo, fui responsable del diseño e implementación end-to-end de las mecánicas centrales en partida, el sistema de comodines en tiempo real, la progresión por niveles y la estandarización arquitectónica del proyecto:
 
-### JaCoCo (Code Coverage)
-Mide qué porcentaje del código fuente está cubierto por las pruebas unitarias.
-* **Se ejecuta en:** Fase `test`.
-* **Configuración:** Requiere un mínimo de 80% de cobertura en líneas (excluyendo configuraciones).
-* **Comandos:**
-  * `mvn jacoco:report`: Genera el reporte visual en `.calidad-de-codigo/jacoco/index.html`.
-* **Reportes:** Todos los resultados (binarios e HTML) se guardan en la carpeta `.calidad-de-codigo/jacoco/` en la raíz del proyecto.
-* **Ejemplo de fallo:** Si los tests cubren menos del 80% de las líneas de lógica de negocio, el build fallará durante la verificación.
-* **Documentación:** [JaCoCo Official Site](https://www.jacoco.org/jacoco/)
+### 🃏 Sistema de Comodines por Modo de Juego y Nivel
+Implementación completa en todas las capas (modelo de dominio, repositorio Hibernate, servicio transaccional, endpoints REST, eventos WebSocket/STOMP y UI):
+- **Modo Tradicional (`TURNO_TODOS`) — Comodines tácticos individuales:**
+  - **Tiempo Extra (+10s)** *(Nivel 1)*: suma 10 segundos al cronómetro de la pregunta en curso.
+  - **Doble Chance (2x Chance)** *(Nivel 2)*: habilita un segundo intento tras un primer fallo, gestionado mediante excepciones de negocio con rollback controlado (`noRollbackFor`).
+  - **50/50** *(Nivel 3)*: descarta aleatoriamente 2 opciones incorrectas desde el servidor aplicando una penalización de 5 segundos al reloj.
+- **Modo Rápido (`PRIMERO_GANA`) — Comodines competitivos en tiempo real contra el rival:**
+  - **Borroso (5s)** *(Nivel 1)*: difumina las opciones del oponente durante 5 segundos vía eventos STOMP.
+  - **Mezclar** *(Nivel 2)*: desordena dinámicamente en el DOM las opciones de respuesta del rival.
+  - **Bloqueo (10s)** *(Nivel 3)*: congela al oponente durante 10 segundos con validación en cliente y servidor (`bloqueadoHasta` + `JugadorBloqueadoException`).
+- **Reglas de negocio:** límite de 1 comodín por ronda por jugador (deshabilitando el resto en backend y UI al activarlo), stock limitado por partida y validación de nivel requerido.
 
-#### Comando para generar reporte fresco:
-Como los resultados se guardan en una carpeta personalizada fuera de `target`, se recomienda borrar los resultados anteriores para asegurar que la métrica sea actual:
+### ⏱️ Motor de Preguntas, Categorías, Cronómetro y Flujo de Partida
+- Diseño e implementación del módulo de **Categorías, Preguntas y Opciones**, con mezcla aleatoria (`Collections.shuffle`), selección sin repeticiones dentro de una misma partida y carga inicial en `data.sql` (6 categorías, 30 preguntas y catálogo de comodines).
+- Temporizador de **15 segundos por pregunta** en `partida-pregunta.html` con barra de progreso dinámica, bloqueo al finalizar y envío automático de estado `tiempo-agotado`.
+- Cierre inmediato de ronda para el modo `PRIMERO_GANA` en `ServicioRondaImpl` y ajustes en `PartidaController` para evitar bloqueos por respuestas asincrónicas.
 
-**En Linux / macOS / Git Bash:**
-```shell
-rm -rf .calidad-de-codigo/jacoco && mvn clean test
+### 📈 Progresión por Niveles y Perfil de Jugador
+- Cálculo de nivel del jugador (**Niveles 1, 2 y 3** según victorias acumuladas) en `ServicioEstadisticaImpl`.
+- Visualización de nivel y estado de comodines bloqueados/desbloqueados en el perfil privado (`/perfil`), perfil público (`/perfil/{id}`) y buscador de jugadores (`/buscar-jugadores`).
+
+### 🧱 Arquitectura por Capas, Calidad de Código, Testing y CI
+- Reestructuración de paquetes hacia una arquitectura limpia por capas (`dominio.modelo`, `dominio.enumeration`, `dominio.excepcion`, `dominio.repositorio`, `dominio.servicio`, `infraestructura`, `presentacion`).
+- Refactorización de servicios y controladores para cumplir con **Checkstyle**, **PMD**, **CPD** y **Prettier**.
+- Suite de tests unitarios, de repositorio y de controlador (`ServicioComodinImplTest`, `ControladorComodinTest`, `RepositorioComodinImplTest`, `ServicioPartidaPreguntaTest`, `PartidaControllerTest`, entre otros) y configuración inicial de CI en `.github/workflows/ci.yml`.
+
+---
+
+## ✨ Funcionalidades del Proyecto
+
+- **🔐 Autenticación y Perfil:** Registro, inicio de sesión con sesión HTTP y edición de biografía y avatar.
+- **🏟️ Salas Multijugador y Lobby en Vivo:**
+  - Creación de salas públicas o privadas con código de invitación (`TRV-XXXX`), capacidad configurable (2 a 10 jugadores) y duración personalizable (3, 5, 8 o 10 rondas).
+  - Sincronización en tiempo real mediante **WebSockets** (`/ws` + `/topic/salas/{codigo}`) para ingreso de jugadores, confirmación de estado *"listo"* e inicio de partida.
+- **⚔️ Dos Dinámicas de Juego:**
+  - **Turno de Todos (`TURNO_TODOS`):** todos los jugadores responden cada pregunta dentro del tiempo límite.
+  - **Primero en Responder Gana (`PRIMERO_GANA`):** el más rápido en acertar gana la ronda y hace avanzar la partida.
+- **🔄 Ciclo de Rondas y Revancha:** Votación de categoría por ronda (*Historia, Ciencia, Geografía, Deportes, Arte, Entretenimiento*), pantalla de pregunta con comodines, resultado parcial, podio final (+100 pts por acierto, desempate por aciertos y racha) y revancha con notificación en sala.
+- **🏆 Ranking, Buscador y Logros:** Leaderboard global, historial, porcentaje de aciertos, buscador de perfiles públicos y logros evaluados automáticamente al cerrar cada partida (*En Racha, Fuego Puro, Campeón Debutante, Erudito, Imparable*).
+- **📅 Desafío Diario:** Modo individual con 5 preguntas aleatorias del día, seguimiento de intentos, historial y ranking diario.
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Capa | Tecnologías |
+| :--- | :--- |
+| **Backend** | Java 25 (LTS), Spring Web MVC 6.2, Spring WebSocket / Messaging (STOMP), Hibernate ORM 6.6, Jakarta Servlet API 6.0 |
+| **Frontend** | Thymeleaf 3.1, HTML5, CSS3, JavaScript, STOMP.js, Bootstrap 5 |
+| **Base de Datos** | MySQL 8+ (local / Docker) y HSQLDB (tests de integración/repositorio) |
+| **Servidor y Build** | Maven 3.9+, Embedded Jetty Server 12 (`jetty:run`), Docker & Docker Compose |
+| **Testing** | JUnit, Mockito, Hamcrest, Spring Test |
+| **Calidad y CI** | Prettier, Checkstyle, PMD, CPD, JaCoCo (cobertura mínima 80%), GitHub Actions |
+
+---
+
+## 📂 Arquitectura del Proyecto
+
+```text
+src/main/java/com/tallerwebi/
+├── config/            # Configuración de Spring Web MVC, Hibernate y WebSockets (STOMP)
+├── dominio/
+│   ├── enumeration/   # Categorias, ModoJuego, TipoComodin, TipoLogro y estados
+│   ├── excepcion/     # Excepciones de negocio (JugadorBloqueadoException, PrimerIntentoFallidoDobleChanceException, etc.)
+│   ├── modelo/        # Entidades JPA y modelos de dominio
+│   ├── repositorio/   # Interfaces de acceso a datos
+│   └── servicio/      # Contratos de negocio e implementaciones (@Service, @Transactional)
+├── infraestructura/   # Implementaciones de repositorios con Hibernate / SessionFactory
+└── presentacion/      # Controladores Spring MVC / REST y DTOs
 ```
 
-**En Windows (PowerShell):**
-```powershell
-Remove-Item -Recurse -Force .calidad-de-codigo/jacoco; mvn clean test
+---
+
+## ✅ Calidad de Código y Testing
+
+El ciclo de Maven (`pom.xml`) ejecuta controles automáticos en las fases `process-sources`, `validate` y `test`:
+
+| Herramienta | Propósito |
+| :--- | :--- |
+| **Prettier** | Formateo automático de código Java (`mvn prettier:write`). |
+| **Checkstyle** | Convenciones de nombres, estructura, importaciones y Javadocs (Google Style). |
+| **PMD & CPD** | Análisis estático de buenas prácticas y detección de código duplicado. |
+| **JaCoCo** | Reporte de cobertura de código con umbral mínimo obligatorio del **80%** en líneas. |
+| **JUnit / Mockito / Hamcrest** | Pruebas unitarias de dominio, repositorios sobre HSQLDB y controladores con Spring Test. |
+
+---
+
+## 🚀 Cómo Ejecutar el Proyecto Localmente
+
+### Requisitos previos
+- **Java 25 (LTS)** y **Maven 3.9+** configurados en el `PATH`.
+- **Docker** y **Docker Compose** (para levantar la base de datos MySQL o el stack completo en contenedores).
+
+### Opción 1: Base de datos en Docker + Jetty embebido (desarrollo)
+
+```bash
+# 1. Construir y levantar el contenedor de MySQL en el puerto 3306
+docker build -f DockerfileSQL -t mysql .
+docker run --env-file .env --name tallerwebi-mysql -d -p 3306:3306 mysql
+
+# 2. Iniciar la aplicación con Jetty embebido
+mvn clean jetty:run
 ```
 
-**En Windows (CMD):**
-```cmd
-rd /s /q .calidad-de-codigo\jacoco & mvn clean test
+### Opción 2: Stack completo con Docker Compose (App + MySQL)
+
+```bash
+# 1. Empaquetar el archivo WAR
+mvn clean package
+
+# 2. Levantar aplicación y base de datos en contenedores
+docker-compose up --build
 ```
 
-## Tecnologías:
-* Docker
-* Java 25 (LTS)
-* Spring 6.2.19
-* Thymeleaf 3.1.5.RELEASE (spring6)
-* Embedded Jetty Server EE10 12.0.37
-* Servlet API (Jakarta) 6.0.0
-* Bootstrap 5.2.0 (CDN)
-* IntelliJ IDEA | VS Code
-* Maven 3.9+ (sobre JDK 25)
-* Spring Test 6.2.19
-* Hamcrest 2.2
-* JUnit 6.1.2
-* Hibernate 6.6.54.Final (org.hibernate.orm)
-* MySQL Connector/J 9.7.0
-* Mockito 5.23.0
-* Playwright 1.61.0
-* PMD 7.26.0 (plugin 3.28.0) & CPD
-* Checkstyle 13.8.0 (plugin 3.6.0, Google Style)
-* Prettier Maven Plugin 0.22 (Prettier-Java 2.5.0)
-* ESLint 9.x
-* JaCoCo 0.8.15
-* Node 18.16.1 o superior <- Instalación manual desde la [página de node](https://nodejs.org/en) 
-* npm --> npm install -g npm
+Una vez iniciado por cualquiera de las dos opciones, accedé desde el navegador a:  
+`http://localhost:8080/spring`
 
-*_Proyecto modificado en base a: [Spring MVC hello world example (Maven and Thymeleaf)](https://mkyong.com/spring-mvc/spring-mvc-hello-world-example/) _*
+### Ejecutar validaciones, tests y reporte de cobertura
+
+```bash
+# Corre Checkstyle, PMD, CPD, tests unitarios/integración y verificación JaCoCo
+mvn clean test
+
+# Generar reporte visual de cobertura en .calidad-de-codigo/jacoco/index.html
+mvn jacoco:report
+```
+
+---
+
+## 👥 Equipo — Grupo 5 (UNLaM)
+
+Proyecto desarrollado de forma colaborativa para la materia *Taller Web I*:
+
+- **Uriel Eduardo Frias** — [@Uriel-Eduardo-Frias](https://github.com/Uriel-Eduardo-Frias)
+- **Juanpi134** — [@Juanpi134](https://github.com/Juanpi134)
+- **Juan-ib21** — [@Juan-ib21](https://github.com/Juan-ib21)
